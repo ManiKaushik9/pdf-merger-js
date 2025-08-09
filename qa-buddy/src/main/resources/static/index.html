@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Buddy</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; background-color: #f4f4f9; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 2em; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        textarea { width: 98%; height: 150px; margin-bottom: 1em; padding: 1%; border-radius: 4px; border: 1px solid #ccc; }
+        button { background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        .results { margin-top: 2em; }
+        h2 { color: #444; border-bottom: 2px solid #eee; padding-bottom: 0.5em; }
+        pre { background-color: #eee; padding: 1em; border-radius: 4px; white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>QA Buddy</h1>
+        <p>Paste your PRD or TRD requirements below and click "Generate Tests".</p>
+        <textarea id="requirementsInput" placeholder="Enter requirements here..."></textarea>
+        <button id="generateBtn">Generate Tests</button>
+
+        <div class="results">
+            <h2>Generated Test Cases (Markdown)</h2>
+            <pre id="testCasesOutput">Your generated test cases will appear here...</pre>
+
+            <h2>Generated Test Code (Java)</h2>
+            <pre id="testCodeOutput">Your generated test automation code will appear here...</pre>
+        </div>
+    </div>
+
+    <!-- JavaScript will be added here in the next step -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const generateBtn = document.getElementById('generateBtn');
+            const requirementsInput = document.getElementById('requirementsInput');
+            const testCasesOutput = document.getElementById('testCasesOutput');
+            const testCodeOutput = document.getElementById('testCodeOutput');
+
+            generateBtn.addEventListener('click', () => {
+                const requirements = requirementsInput.value;
+
+                // Show loading state
+                testCasesOutput.textContent = 'Generating...';
+                testCodeOutput.textContent = 'Generating...';
+
+                fetch('/generate-tests', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain',
+                    },
+                    body: requirements,
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    testCasesOutput.textContent = data.testCases;
+                    testCodeOutput.textContent = data.testCode;
+                })
+                .catch(error => {
+                    console.error('There was a problem with the fetch operation:', error);
+                    testCasesOutput.textContent = 'Error: ' + error.message;
+                    testCodeOutput.textContent = 'Could not generate tests. Please check the console for details.';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
