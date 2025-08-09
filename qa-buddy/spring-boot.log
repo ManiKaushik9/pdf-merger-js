@@ -1,0 +1,6 @@
+Error occurred during initialization of VM
+java.lang.Error: Properties init: Could not determine current working directory.
+	at jdk.internal.util.SystemProps$Raw.platformProperties(java.base@21.0.8/Native Method)
+	at jdk.internal.util.SystemProps$Raw.<init>(java.base@21.0.8/SystemProps.java:263)
+	at jdk.internal.util.SystemProps.initProperties(java.base@21.0.8/SystemProps.java:67)
+	at java.lang.System.initPhase1(java.base@21.0.8/System.java:2162)
